@@ -1,23 +1,25 @@
 <div class="row">
     <div class="col-md-4 mb-3">
-        <label class="form-label">Kode Alat</label>
-        <input type="text" name="code" value="{{ old('code', $inventory->code ?? '') }}"
-               class="form-control @error('code') is-invalid @enderror">
+        <label for="code" class="form-label required">Kode Alat</label>
+        <input type="text" id="code" name="code" value="{{ old('code', $inventory->code ?? '') }}"
+               class="form-control font-monospace @error('code') is-invalid @enderror"
+               placeholder="Contoh: PC-001">
         @error('code') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 
     <div class="col-md-8 mb-3">
-        <label class="form-label">Nama Alat</label>
-        <input type="text" name="name" value="{{ old('name', $inventory->name ?? '') }}"
-               class="form-control @error('name') is-invalid @enderror">
+        <label for="name" class="form-label required">Nama Alat</label>
+        <input type="text" id="name" name="name" value="{{ old('name', $inventory->name ?? '') }}"
+               class="form-control @error('name') is-invalid @enderror"
+               placeholder="Contoh: Komputer Desktop">
         @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 </div>
 
 <div class="row">
     <div class="col-md-6 mb-3">
-        <label class="form-label">Kategori</label>
-        <select name="category_id" class="form-select @error('category_id') is-invalid @enderror">
+        <label for="category_id" class="form-label required">Kategori</label>
+        <select id="category_id" name="category_id" class="form-select @error('category_id') is-invalid @enderror">
             <option value="">-- Pilih kategori --</option>
             @foreach ($categories as $category)
                 <option value="{{ $category->id }}"
@@ -30,8 +32,8 @@
     </div>
 
     <div class="col-md-6 mb-3">
-        <label class="form-label">Lokasi</label>
-        <select name="location_id" class="form-select @error('location_id') is-invalid @enderror">
+        <label for="location_id" class="form-label required">Lokasi</label>
+        <select id="location_id" name="location_id" class="form-select @error('location_id') is-invalid @enderror">
             <option value="">-- Pilih lokasi --</option>
             @foreach ($locations as $location)
                 <option value="{{ $location->id }}"
@@ -46,15 +48,17 @@
 
 <div class="row">
     <div class="col-md-6 mb-3">
-        <label class="form-label">Jumlah Total</label>
-        <input type="number" name="quantity" min="1" value="{{ old('quantity', $inventory->quantity ?? '') }}"
-               class="form-control @error('quantity') is-invalid @enderror">
+        <label for="quantity" class="form-label required">Jumlah Total</label>
+        <input type="number" id="quantity" name="quantity" min="1"
+               value="{{ old('quantity', $inventory->quantity ?? '') }}"
+               class="form-control @error('quantity') is-invalid @enderror"
+               placeholder="0">
         @error('quantity') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 
     <div class="col-md-6 mb-3">
-        <label class="form-label">Kondisi</label>
-        <select name="condition" class="form-select @error('condition') is-invalid @enderror">
+        <label for="condition" class="form-label required">Kondisi</label>
+        <select id="condition" name="condition" class="form-select @error('condition') is-invalid @enderror">
             <option value="">-- Pilih kondisi --</option>
             @foreach (\App\Models\Inventory::CONDITIONS as $value => $label)
                 <option value="{{ $value }}"
@@ -68,11 +72,16 @@
 </div>
 
 <div class="mb-3">
-    <label class="form-label">Deskripsi</label>
-    <textarea name="description" rows="3"
-              class="form-control @error('description') is-invalid @enderror">{{ old('description', $inventory->description ?? '') }}</textarea>
+    <label for="description" class="form-label">Deskripsi</label>
+    <textarea id="description" name="description" rows="3"
+              class="form-control @error('description') is-invalid @enderror"
+              placeholder="Spesifikasi atau catatan tambahan (opsional)">{{ old('description', $inventory->description ?? '') }}</textarea>
     @error('description') <div class="invalid-feedback">{{ $message }}</div> @enderror
 </div>
 
-<button class="btn btn-primary">Simpan</button>
-<a href="{{ route('inventories.index') }}" class="btn btn-secondary">Batal</a>
+<div class="form-actions">
+    <a href="{{ route('inventories.index') }}" class="btn btn-outline-secondary">Batal</a>
+    <button type="submit" class="btn btn-primary">
+        <i class="bi bi-check-lg"></i> Simpan
+    </button>
+</div>
