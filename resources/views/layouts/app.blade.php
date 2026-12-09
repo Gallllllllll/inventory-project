@@ -12,6 +12,7 @@
         <a class="navbar-brand" href="/">Inventaris Lab PTIK</a>
         <div class="navbar-nav">
             <a class="nav-link" href="{{ route('categories.index') }}">Kategori</a>
+            <a class="nav-link" href="{{ route('locations.index') }}">Lokasi</a>
         </div>
     </div>
 </nav>
