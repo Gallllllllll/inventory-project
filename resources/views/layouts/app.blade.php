@@ -13,6 +13,7 @@
         <div class="navbar-nav">
             <a class="nav-link" href="{{ route('categories.index') }}">Kategori</a>
             <a class="nav-link" href="{{ route('locations.index') }}">Lokasi</a>
+            <a class="nav-link" href="{{ route('inventories.index') }}">Inventaris</a>
         </div>
     </div>
 </nav>
