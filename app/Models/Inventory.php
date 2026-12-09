@@ -16,6 +16,18 @@ class Inventory extends Model
         'is_active' => 'boolean',
     ];
 
+    public const CONDITIONS = [
+        'baik' => 'Baik',
+        'rusak_ringan' => 'Rusak Ringan',
+        'rusak_berat' => 'Rusak Berat',
+        'dalam_perbaikan' => 'Dalam Perbaikan',
+    ];
+
+    public function getConditionLabelAttribute(): string
+    {
+        return self::CONDITIONS[$this->condition] ?? $this->condition;
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
