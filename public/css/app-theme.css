@@ -443,3 +443,54 @@ textarea.form-control { min-height: 96px; }
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
 }
+
+/* =========================================================
+   Guest (katalog & keranjang)
+   ========================================================= */
+.guest-nav {
+    position: sticky; top: 0; z-index: 1020;
+    height: var(--topbar-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+.guest-container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 1.75rem; }
+@media (max-width: 575.98px) { .guest-container { padding-inline: 1rem; } }
+.guest-nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.guest-content { padding-block: 1.75rem 3rem; }
+
+.guest-links { display: flex; align-items: center; gap: .25rem; }
+.guest-link {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .5rem .8rem; border-radius: var(--radius-sm);
+    color: var(--text-muted); font-weight: 500; font-size: .9rem;
+    transition: background-color .15s ease, color .15s ease;
+}
+.guest-link:hover { background: var(--surface-2); color: var(--text); }
+.guest-link.active { background: var(--primary-soft); color: var(--primary); }
+[data-bs-theme="dark"] .guest-link.active { color: var(--primary-hover); }
+@media (max-width: 420px) { .brand-text { display: none; } }
+
+/* Input jumlah */
+.form-control-sm { min-height: 34px; font-size: .85rem; }
+.qty-input { width: 84px; flex: 0 0 auto; }
+
+/* Kartu katalog */
+.catalog-card { overflow: hidden; transition: border-color .15s ease; }
+.catalog-card:hover { border-color: var(--primary); }
+.catalog-thumb { width: 100%; height: 168px; object-fit: cover; display: block; background: var(--surface-2); }
+.catalog-thumb-empty { display: grid; place-items: center; color: var(--text-muted); font-size: 2.25rem; }
+.catalog-meta { color: var(--text-muted); font-size: .8rem; }
+.catalog-title { font-size: .95rem; font-weight: 600; margin: .15rem 0 .35rem; line-height: 1.4; }
+.catalog-title a { color: var(--text); }
+.catalog-title a:hover { color: var(--primary); }
+
+/* Detail alat */
+.detail-photo { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; background: var(--surface-2); }
+.detail-photo-empty { display: grid; place-items: center; color: var(--text-muted); font-size: 3rem; }
+.detail-list { display: grid; grid-template-columns: 130px 1fr; gap: .75rem 1rem; margin-bottom: 1.5rem; }
+.detail-list dt { color: var(--text-muted); font-weight: 500; font-size: .85rem; }
+.detail-list dd { margin: 0; }
+@media (max-width: 575.98px) { .detail-list { grid-template-columns: 1fr; gap: .15rem; } .detail-list dd { margin-bottom: .75rem; } }
+
+/* Alert warning */
+.alert-warning { --bs-alert-bg: var(--warning-soft); --bs-alert-color: var(--warning); --bs-alert-border-color: var(--warning); }
