@@ -37,4 +37,12 @@ class Inventory extends Model
     {
         return $this->belongsTo(Location::class);
     }
+
+    // alat yang boleh dipinjam guest
+    public function scopeBorrowable($query)
+    {
+        return $query->where('is_active', true)
+            ->where('condition', 'baik')
+            ->where('available_quantity', '>', 0);
+    }
 }
