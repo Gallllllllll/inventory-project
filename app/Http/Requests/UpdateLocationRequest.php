@@ -16,7 +16,9 @@ class UpdateLocationRequest extends FormRequest
     {
         return [
             'name' => [
-                'required', 'string', 'max:100',
+                'required',
+                'string',
+                'max:100',
                 Rule::unique('locations', 'name')->ignore($this->route('location')),
             ],
             'description' => ['nullable', 'string', 'max:500'],
@@ -27,8 +29,12 @@ class UpdateLocationRequest extends FormRequest
     {
         return [
             'name.required' => 'Nama lokasi wajib diisi.',
+            'name.string' => 'Nama lokasi harus berupa teks.',
             'name.unique' => 'Nama lokasi sudah digunakan.',
             'name.max' => 'Nama lokasi maksimal 100 karakter.',
+
+            'description.string' => 'Deskripsi harus berupa teks.',
+            'description.max' => 'Deskripsi maksimal 500 karakter.',
         ];
     }
 }

@@ -23,8 +23,12 @@ class StoreLocationRequest extends FormRequest
     {
         return [
             'name.required' => 'Nama lokasi wajib diisi.',
+            'name.string' => 'Nama lokasi harus berupa teks.',
             'name.unique' => 'Nama lokasi sudah digunakan.',
             'name.max' => 'Nama lokasi maksimal 100 karakter.',
+
+            'description.string' => 'Deskripsi harus berupa teks.',
+            'description.max' => 'Deskripsi maksimal 500 karakter.',
         ];
     }
 }
