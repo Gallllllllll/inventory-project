@@ -8,14 +8,29 @@
 
 <nav class="sidebar-nav" aria-label="Navigasi utama">
     <div class="sidebar-section">Menu</div>
-    @foreach ($navItems as $item)
-        @php $active = request()->routeIs($item['match']); @endphp
-        <a href="{{ route($item['route']) }}"
-           class="sidebar-link {{ $active ? 'active' : '' }}"
-           title="{{ $item['label'] }}"
-           @if ($active) aria-current="page" @endif>
-            <i class="bi {{ $item['icon'] }}"></i>
-            <span class="sidebar-label">{{ $item['label'] }}</span>
+
+    @role('admin')
+        <a href="{{ route('categories.index') }}"
+           class="sidebar-link {{ request()->routeIs('categories.*') ? 'active' : '' }}"
+           title="Kategori">
+            <i class="bi bi-tags"></i>
+            <span class="sidebar-label">Kategori</span>
         </a>
-    @endforeach
+
+        <a href="{{ route('locations.index') }}"
+           class="sidebar-link {{ request()->routeIs('locations.*') ? 'active' : '' }}"
+           title="Lokasi">
+            <i class="bi bi-geo-alt"></i>
+            <span class="sidebar-label">Lokasi</span>
+        </a>
+    @endrole
+
+    @hasanyrole('admin|aslab')
+        <a href="{{ route('inventories.index') }}"
+           class="sidebar-link {{ request()->routeIs('inventories.*') ? 'active' : '' }}"
+           title="Inventaris">
+            <i class="bi bi-box-seam"></i>
+            <span class="sidebar-label">Inventaris</span>
+        </a>
+    @endhasanyrole
 </nav>
