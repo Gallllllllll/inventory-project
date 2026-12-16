@@ -12,7 +12,7 @@
     <div class="col-xl-9">
         <div class="card">
             <div class="card-body">
-                <form action="{{ route('inventories.store') }}" method="POST">
+                <form action="{{ route('inventories.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @include('inventories._form')
                 </form>

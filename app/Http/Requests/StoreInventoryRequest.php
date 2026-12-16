@@ -21,6 +21,7 @@ class StoreInventoryRequest extends FormRequest
             'description' => ['nullable', 'string', 'max:1000'],
             'quantity'    => ['required', 'integer', 'min:1'],
             'condition'   => ['required', 'in:baik,rusak_ringan,rusak_berat,dalam_perbaikan'],
+            'photo'       => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'], // Maksimal 2MB
         ];
     }
 
@@ -39,6 +40,9 @@ class StoreInventoryRequest extends FormRequest
             'quantity.min'         => 'Jumlah minimal 1.',
             'condition.required'   => 'Kondisi wajib dipilih.',
             'condition.in'         => 'Kondisi tidak valid.',
+            'photo.image'          => 'Foto harus berupa gambar.',
+            'photo.mimes'          => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+            'photo.max'            => 'Ukuran foto maksimal 2MB.',
         ];
     }
 }
