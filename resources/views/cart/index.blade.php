@@ -79,7 +79,7 @@
                     <i class="bi bi-plus-lg"></i> Tambah alat lain
                 </a>
                 {{-- tombol checkout akan diaktifkan di langkah berikutnya --}}
-                <a href="#" class="btn btn-primary disabled" aria-disabled="true" tabindex="-1">
+                <a href="{{ route('checkout.create') }}" class="btn btn-primary" aria-disabled="true" tabindex="-1">
                     Lanjut ke Formulir <i class="bi bi-arrow-right"></i>
                 </a>
             </div>

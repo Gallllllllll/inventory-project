@@ -494,3 +494,65 @@ textarea.form-control { min-height: 96px; }
 
 /* Alert warning */
 .alert-warning { --bs-alert-bg: var(--warning-soft); --bs-alert-color: var(--warning); --bs-alert-border-color: var(--warning); }
+
+/* =========================================================
+   Checkout & bukti pengajuan
+   ========================================================= */
+.section-title {
+    display: flex; align-items: center; gap: .5rem;
+    font-size: .95rem; font-weight: 600;
+    margin: 0 0 1rem;
+}
+.section-title i { color: var(--primary); font-size: 1.05rem; }
+.section-divider { border: 0; border-top: 1px solid var(--border); opacity: 1; margin: 1.5rem 0; }
+
+/* Rangkuman keranjang */
+.sticky-summary { position: sticky; top: calc(var(--topbar-h) + 1rem); }
+@media (max-width: 991.98px) { .sticky-summary { position: static; } }
+
+.summary-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+.summary-list li {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+.summary-list li:first-child { padding-top: 0; }
+.summary-total {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem;
+    padding: .75rem 1rem; margin-bottom: 1.25rem;
+    background: var(--surface-2); border-radius: var(--radius-sm);
+    color: var(--text-muted); font-size: .85rem;
+}
+.summary-total strong { color: var(--text); }
+
+/* Bukti pengajuan */
+.receipt-wrap { max-width: 720px; margin-inline: auto; }
+.receipt-hero { text-align: center; }
+.receipt-check {
+    width: 64px; height: 64px; margin: 0 auto 1rem;
+    display: grid; place-items: center; border-radius: 50%;
+    background: var(--success-soft); color: var(--success); font-size: 2rem;
+}
+.receipt-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: .35rem; }
+.receipt-code {
+    display: inline-block;
+    padding: .5rem 1.1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.35rem; font-weight: 700; letter-spacing: .02em;
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+}
+.receipt-table { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+
+/* Cetak: hanya tampilkan bukti */
+@media print {
+    .guest-nav, .no-print, .alert { display: none !important; }
+    body { background: #fff !important; }
+    .guest-content { padding: 0 !important; }
+    .receipt-card { border: 0 !important; box-shadow: none !important; }
+    .receipt-card, .receipt-card * { color: #000 !important; }
+    .receipt-code { background: #fff !important; border-color: #000 !important; }
+    .receipt-code-group {display: flex; flex-direction: column; align-items: center; gap: .6rem;}
+    .badge-status { border: 1px solid #000; background: #fff !important; }
+}

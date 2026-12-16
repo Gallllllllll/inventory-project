@@ -26,7 +26,24 @@ class Loan extends Model
         'planned_return_date' => 'date',
     ];
 
+    public const STATUSES = [
+    'pending'   => 'Menunggu',
+    'approved'  => 'Disetujui',
+    'rejected'  => 'Ditolak',
+    'completed' => 'Selesai',
+    ];
+
+    public function getStatusLabelAttribute(): string
+    {
+        return self::STATUSES[$this->status] ?? $this->status;
+    }
+
     public function loanItems(): HasMany
+    {
+        return $this->hasMany(LoanItem::class);
+    }
+
+    public function items(): HasMany
     {
         return $this->hasMany(LoanItem::class);
     }
