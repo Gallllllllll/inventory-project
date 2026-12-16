@@ -14,28 +14,67 @@
     </x-slot:actions>
 </x-page-header>
 
-<div class="card">
+<div class="card">    
     <div class="table-toolbar">
         <form method="GET" class="d-flex flex-wrap gap-2 flex-grow-1">
             <div class="search-field">
                 <i class="bi bi-search"></i>
-                <input type="text" name="search" value="{{ request('search') }}"
-                       class="form-control" placeholder="Cari kode, nama, atau kategori...">
+                <input type="text" name="search"
+                    value="{{ request('search') }}"
+                    class="form-control"
+                    placeholder="Cari kode, nama, atau kategori...">
             </div>
-            <button class="btn btn-outline-secondary">Cari</button>
-            @if (request('search'))
-                <a href="{{ route('inventories.index') }}" class="btn btn-outline-secondary">
+
+            <select name="category_id" class="form-select" style="width: auto;">
+                <option value="">Semua Kategori</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->id }}"
+                        @selected(request('category_id') == $category->id)>
+                        {{ $category->name }}
+                    </option>
+                @endforeach
+            </select>
+
+            <select name="location_id" class="form-select" style="width: auto;">
+                <option value="">Semua Lokasi</option>
+                @foreach ($locations as $location)
+                    <option value="{{ $location->id }}"
+                        @selected(request('location_id') == $location->id)>
+                        {{ $location->name }}
+                    </option>
+                @endforeach
+            </select>
+
+            <select name="condition" class="form-select" style="width: auto;">
+                <option value="">Semua Kondisi</option>
+                @foreach (\App\Models\Inventory::CONDITIONS as $value => $label)
+                    <option value="{{ $value }}"
+                        @selected(request('condition') == $value)>
+                        {{ $label }}
+                    </option>
+                @endforeach
+            </select>
+
+            <button type="submit" class="btn btn-outline-secondary">
+                <i class="bi bi-funnel"></i> Filter
+            </button>
+
+            @if (request()->hasAny(['search', 'category_id', 'location_id', 'condition']))
+                <a href="{{ route('inventories.index') }}"
+                class="btn btn-outline-secondary">
                     <i class="bi bi-x-lg"></i> Reset
                 </a>
             @endif
         </form>
     </div>
 
+
     <div class="table-responsive">
         <table class="table table-modern table-hover">
             <thead>
                 <tr>
                     <th class="col-number">#</th>
+                    <th>Foto</th>
                     <th>Kode</th>
                     <th>Nama</th>
                     <th>Kategori</th>
@@ -48,8 +87,21 @@
             </thead>
             <tbody>
             @forelse ($inventories as $inventory)
-                <tr>
+                <tr>    
                     <td class="col-number">{{ $inventories->firstItem() + $loop->index }}</td>
+                    <td>
+                        @if ($inventory->photo)
+                            <img src="{{ asset('storage/' . $inventory->photo) }}"
+                                alt="Foto {{ $inventory->name }}"
+                                class="rounded border"
+                                style="width: 65px; height: 55px; object-fit: cover;">
+                        @else
+                            <div class="d-flex align-items-center justify-content-center rounded border bg-light text-muted"
+                                style="width: 65px; height: 55px;">
+                                <i class="bi bi-image fs-4"></i>
+                            </div>
+                        @endif
+                    </td>
                     <td class="font-monospace text-nowrap">{{ $inventory->code }}</td>
                     <td class="fw-medium text-break-cell">{{ $inventory->name }}</td>
                     <td class="text-nowrap">{{ $inventory->category->name }}</td>
@@ -79,7 +131,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="9" class="p-0">
+                    <td colspan="10" class="p-0">
                         @if (request('search'))
                             <x-empty-state icon="bi-search"
                                 title="Tidak ada hasil"

@@ -79,6 +79,37 @@
     @error('description') <div class="invalid-feedback">{{ $message }}</div> @enderror
 </div>
 
+
+<div class="mb-3">
+    <label for="photo" class="form-label">Foto Alat</label>
+    <input type="file" id="photo" name="photo"
+           class="form-control @error('photo') is-invalid @enderror"
+           accept=".jpg,.jpeg,.png,.webp">
+
+    <div class="form-text">
+        Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
+    </div>
+
+    @error('photo')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
+
+    @if (isset($inventory) && $inventory->photo)
+        <div class="mt-3">
+            <p class="mb-2">Foto saat ini:</p>
+            <img src="{{ asset('storage/' . $inventory->photo) }}"
+                 alt="Foto {{ $inventory->name }}"
+                 class="img-thumbnail"
+                 style="max-width: 200px; max-height: 150px; object-fit: contain;">
+
+            <p class="form-text mt-1">
+                Pilih foto baru jika ingin mengganti foto saat ini.
+            </p>
+        </div>
+    @endif
+</div>
+
+
 <div class="form-actions">
     <a href="{{ route('inventories.index') }}" class="btn btn-outline-secondary">Batal</a>
     <button type="submit" class="btn btn-primary">
