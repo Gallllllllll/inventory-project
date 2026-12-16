@@ -6,11 +6,6 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\AuthController;
-
-// Halaman utama
-Route::get('/', function () {
-    return view('welcome');
-});
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\LoanController;
