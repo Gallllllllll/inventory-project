@@ -16,7 +16,9 @@ class UpdateCategoryRequest extends FormRequest
     {
         return [
             'name' => [
-                'required', 'string', 'max:100',
+                'required',
+                'string',
+                'max:100',
                 Rule::unique('categories', 'name')->ignore($this->route('category')),
             ],
             'description' => ['nullable', 'string', 'max:500'],
@@ -27,8 +29,12 @@ class UpdateCategoryRequest extends FormRequest
     {
         return [
             'name.required' => 'Nama kategori wajib diisi.',
+            'name.string' => 'Nama kategori harus berupa teks.',
             'name.unique' => 'Nama kategori sudah digunakan.',
             'name.max' => 'Nama kategori maksimal 100 karakter.',
+
+            'description.string' => 'Deskripsi harus berupa teks.',
+            'description.max' => 'Deskripsi maksimal 500 karakter.',
         ];
     }
 }
