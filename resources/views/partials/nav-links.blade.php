@@ -4,6 +4,7 @@
         ['label' => 'Lokasi',     'icon' => 'bi-geo-alt',  'route' => 'locations.index',   'match' => 'locations.*'],
         ['label' => 'Inventaris', 'icon' => 'bi-box-seam', 'route' => 'inventories.index', 'match' => 'inventories.*'],
         ['label' => 'Peminjaman', 'icon' => 'bi-clipboard-check', 'route' => 'admin.loans.index', 'match' => 'admin.loans.*'],
+        ['label' => 'Pengembalian', 'icon' => 'bi-box-arrow-in-down', 'route' => 'admin.returns.index', 'match' => 'admin.returns.*'],
     ];
 @endphp
 
@@ -38,6 +39,12 @@
            title="Peminjaman">
             <i class="bi bi-clipboard-check"></i>
             <span class="sidebar-label">Peminjaman</span>
+        </a>
+        <a href="{{ route('admin.returns.index') }}"
+           class="sidebar-link {{ request()->routeIs('admin.returns.*') ? 'active' : '' }}"
+           title="Pengembalian">
+            <i class="bi bi-box-arrow-in-down"></i>
+            <span class="sidebar-label">Pengembalian</span>
         </a>
     @endhasanyrole
 </nav>
