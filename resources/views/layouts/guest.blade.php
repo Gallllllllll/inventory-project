@@ -43,6 +43,14 @@
                         <span class="badge text-bg-danger rounded-pill ms-1">{{ $cartCount }}</span>
                     @endif
                 </a>
+                <a href="{{ route('clearances.create') }}"
+                   class="guest-link {{ request()->routeIs('clearances.*') ? 'active' : '' }}">
+                    <i class="bi bi-file-earmark-text"></i><span>Surat Bebas Lab</span>
+                </a>
+                <a href="{{ route('login') }}"
+                   class="guest-link {{ request()->routeIs('login') ? 'active' : '' }}">
+                    <i class="bi bi-person"></i><span>Login</span>
+                </a>
                 <button class="btn btn-icon ms-1" type="button" id="themeToggle" aria-label="Ganti tema">
                     <i class="bi bi-moon-stars theme-icon-light"></i>
                     <i class="bi bi-sun theme-icon-dark"></i>
