@@ -10,6 +10,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\LoanController;
 use App\Http\Controllers\LoanApprovalController;
+use App\Http\Controllers\LoanReturnController;
 
 Route::redirect('/', '/katalog');
 
@@ -39,7 +40,9 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 // Route Inventaris: Admin dan Aslab
 Route::middleware(['auth', 'role:admin|aslab'])->group(function () {
-    Route::resource('inventories', InventoryController::class)->except('show');
+    Route::resource('inventories', InventoryController::class);
+    Route::patch('/inventories/{inventory}/repair', [InventoryController::class, 'repair'])
+        ->name('inventories.repair');
 });
 
 // Route Kategori dan Lokasi: Admin saja
@@ -56,4 +59,7 @@ Route::middleware(['auth', 'role:admin|aslab'])
         Route::get('/peminjaman/{loan}', [LoanApprovalController::class, 'show'])->name('loans.show');
         Route::patch('/peminjaman/{loan}/setujui', [LoanApprovalController::class, 'approve'])->name('loans.approve');
         Route::patch('/peminjaman/{loan}/tolak', [LoanApprovalController::class, 'reject'])->name('loans.reject');
+        Route::get('/pengembalian', [LoanReturnController::class, 'index'])->name('returns.index');
+        Route::get('/pengembalian/{loan}', [LoanReturnController::class, 'create'])->name('returns.create');
+        Route::post('/pengembalian/{loan}', [LoanReturnController::class, 'store'])->name('returns.store');
     });

@@ -164,6 +164,15 @@
         </div>
     </div>
 @endif
+
+@if ($loan->status === 'approved')
+    <div class="text-end mt-3">
+        <a href="{{ route('admin.returns.create', $loan) }}" class="btn btn-primary">
+            <i class="bi bi-box-arrow-in-down"></i> Catat Pengembalian
+        </a>
+    </div>
+@endif
+
 @endsection
 
 @push('scripts')

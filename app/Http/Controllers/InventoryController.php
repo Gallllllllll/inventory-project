@@ -9,6 +9,10 @@ use App\Models\Inventory;
 use App\Models\Location;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Models\InventoryLog;
+use App\Models\LoanItem;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class InventoryController extends Controller
 {
@@ -93,27 +97,33 @@ class InventoryController extends Controller
         ]);
     }
 
-    
     public function update(UpdateInventoryRequest $request, Inventory $inventory)
     {
         $data = $request->validated();
 
+        // total tidak boleh lebih kecil dari unit yang sedang dipinjam + rusak
+        $borrowed = $inventory->borrowed_quantity;
+        $damaged  = $inventory->damaged_quantity;
+        $minTotal = $borrowed + $damaged;
+
+        if ($data['quantity'] < $minTotal) {
+            return back()->withInput()->withErrors([
+                'quantity' => "Jumlah total tidak boleh kurang dari {$minTotal} unit "
+                            . "(sedang dipinjam {$borrowed}, rusak {$damaged}).",
+            ]);
+        }
+
+        // stok tersedia dihitung ulang, bukan di-reset ke total
         $data['available_quantity'] = $data['condition'] === 'baik'
-            ? $data['quantity']
+            ? $data['quantity'] - $minTotal
             : 0;
 
-        // Ganti foto hanya jika pengguna mengunggah foto baru
         if ($request->hasFile('photo')) {
-            // Hapus foto lama jika tersedia
             if ($inventory->photo) {
                 Storage::disk('public')->delete($inventory->photo);
             }
-
-            // Simpan foto baru
-            $data['photo'] = $request->file('photo')
-                ->store('inventories', 'public');
+            $data['photo'] = $request->file('photo')->store('inventories', 'public');
         } else {
-            // Pertahankan foto lama jika tidak ada foto baru
             unset($data['photo']);
         }
 
@@ -122,14 +132,75 @@ class InventoryController extends Controller
         return redirect()->route('inventories.index')
             ->with('success', 'Inventaris berhasil diperbarui.');
     }
-
-
+    
     public function destroy(Inventory $inventory)
     {
-        // Pengecekan transaksi aktif ditambahkan di tahap UAS (BR-09)
+        // alat yang pernah masuk transaksi tidak boleh dihapus (riwayat laporan akan rusak)
+        if (LoanItem::where('inventory_id', $inventory->id)->exists()) {
+            return back()->with('error',
+                'Inventaris tidak dapat dihapus karena sudah pernah dipakai dalam transaksi peminjaman. '
+                . 'Nonaktifkan saja (is_active) agar tidak muncul di katalog.');
+        }
+
+        if ($inventory->photo) {
+            Storage::disk('public')->delete($inventory->photo);
+        }
+
         $inventory->delete();
 
         return redirect()->route('inventories.index')
             ->with('success', 'Inventaris berhasil dihapus.');
+    }
+
+    public function show(Inventory $inventory)
+    {
+        $inventory->load(['category', 'location']);
+        $borrowed = $inventory->borrowed_quantity;
+        $logs = $inventory->logs()->with(['user', 'loan'])->latest()->paginate(10);
+
+        return view('inventories.show', compact('inventory', 'borrowed', 'logs'));
+    }
+
+    public function repair(Request $request, Inventory $inventory)
+    {
+        $data = $request->validate([
+            'quantity' => ['required', 'integer', 'min:1'],
+            'result'   => ['required', Rule::in(['fixed', 'written_off'])],
+            'note'     => ['nullable', 'string', 'max:500'],
+        ], [
+            'quantity.required' => 'Jumlah unit wajib diisi.',
+            'quantity.min'      => 'Jumlah unit minimal 1.',
+            'result.required'   => 'Hasil perbaikan wajib dipilih.',
+        ]);
+
+        try {
+            DB::transaction(function () use ($inventory, $data) {
+                $inv = Inventory::whereKey($inventory->id)->lockForUpdate()->firstOrFail();
+
+                if ($data['quantity'] > $inv->damaged_quantity) {
+                    throw new \DomainException("Jumlah melebihi unit rusak ({$inv->damaged_quantity} unit).");
+                }
+
+                $inv->decrement('damaged_quantity', $data['quantity']);
+
+                if ($data['result'] === 'fixed') {
+                    $inv->increment('available_quantity', $data['quantity']);
+                } else {
+                    $inv->decrement('quantity', $data['quantity']);
+                }
+
+                InventoryLog::create([
+                    'inventory_id' => $inv->id,
+                    'type'         => $data['result'],
+                    'quantity'     => $data['quantity'],
+                    'note'         => $data['note'] ?? null,
+                    'user_id'      => auth()->id(),
+                ]);
+            });
+        } catch (\DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return back()->with('success', 'Data perbaikan alat diperbarui.');
     }
 }

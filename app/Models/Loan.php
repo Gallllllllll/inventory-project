@@ -58,4 +58,9 @@ class Loan extends Model
     {
         return $this->hasMany(LoanItem::class);
     }
+
+    public function loanReturns(): HasMany
+    {
+        return $this->hasMany(LoanReturn::class);
+    }
 }
