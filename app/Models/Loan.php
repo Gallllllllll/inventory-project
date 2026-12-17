@@ -38,6 +38,17 @@ class Loan extends Model
         return self::STATUSES[$this->status] ?? $this->status;
     }
 
+    public function getStatusColorAttribute(): string
+    {
+        return match ($this->status) {
+            'pending'   => 'warning',
+            'approved'  => 'success',
+            'rejected'  => 'danger',
+            'completed' => 'secondary',
+            default     => 'light',
+        };
+    }
+
     public function loanItems(): HasMany
     {
         return $this->hasMany(LoanItem::class);
