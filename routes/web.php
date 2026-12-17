@@ -11,6 +11,8 @@ use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\LoanController;
 use App\Http\Controllers\LoanApprovalController;
 use App\Http\Controllers\LoanReturnController;
+use App\Http\Controllers\ClearanceAdminController;
+use App\Http\Controllers\ClearanceController;
 
 Route::redirect('/', '/katalog');
 
@@ -26,6 +28,16 @@ Route::delete('/keranjang/{inventory}', [CartController::class, 'remove'])->name
 Route::get('/checkout', [LoanController::class, 'create'])->name('checkout.create');
 Route::post('/checkout', [LoanController::class, 'store'])->name('checkout.store');
 Route::get('/pengajuan/{loan:transaction_code}', [LoanController::class, 'receipt'])->name('loan.receipt');
+
+Route::get('/surat-bebas-lab', [ClearanceController::class, 'create'])->name('clearances.create');
+Route::post('/surat-bebas-lab', [ClearanceController::class, 'store'])
+    ->middleware('throttle:5,1')->name('clearances.store');
+Route::get('/surat-bebas-lab/{clearanceRequest:request_code}', [ClearanceController::class, 'status'])
+    ->middleware('throttle:30,1')->name('clearances.status');
+Route::get('/surat-bebas-lab/{clearanceRequest:request_code}/unduh', [ClearanceController::class, 'download'])
+    ->middleware('throttle:30,1')->name('clearances.download');
+Route::get('/verifikasi-surat/{code}', [ClearanceController::class, 'verify'])
+    ->middleware('throttle:30,1')->name('clearances.verify');
 
 // Route Login
 Route::middleware('guest')->group(function () {
@@ -45,11 +57,30 @@ Route::middleware(['auth', 'role:admin|aslab'])->group(function () {
         ->name('inventories.repair');
 });
 
+
 // Route Kategori dan Lokasi: Admin saja
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('locations', LocationController::class)->except('show');
+
+    // Route Manajemen Surat Bebas Lab: Admin
+    Route::prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+            Route::get('/surat-bebas-lab', [ClearanceAdminController::class, 'index'])
+                ->name('clearances.index');
+
+            Route::get('/surat-bebas-lab/{clearanceRequest}', [ClearanceAdminController::class, 'show'])
+                ->name('clearances.show');
+
+            Route::patch('/surat-bebas-lab/{clearanceRequest}/terbitkan', [ClearanceAdminController::class, 'issue'])
+                ->name('clearances.issue');
+
+            Route::patch('/surat-bebas-lab/{clearanceRequest}/tolak', [ClearanceAdminController::class, 'reject'])
+                ->name('clearances.reject');
+        });
 });
+
 
 // Persetujuan peminjaman: Admin dan Aslab
 Route::middleware(['auth', 'role:admin|aslab'])
