@@ -115,6 +115,10 @@
                     </td>
                     <td class="col-actions">
                         <div class="d-inline-flex gap-1">
+                            <a href="{{ route('inventories.show', $inventory) }}"
+                               class="btn-action" title="Detail" aria-label="Detail {{ $inventory->name }}">
+                               <i class="bi bi-eye"></i>
+                            </a>
                             <a href="{{ route('inventories.edit', $inventory) }}"
                                class="btn-action" title="Ubah" aria-label="Ubah {{ $inventory->name }}">
                                 <i class="bi bi-pencil-square"></i>

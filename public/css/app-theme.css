@@ -576,3 +576,9 @@ textarea.form-control { min-height: 96px; }
 .sort-link i { font-size: .8rem; opacity: .45; }
 .sort-link:hover, .sort-link.active { color: var(--text); }
 .sort-link.active i { opacity: 1; color: var(--primary); }
+
+/* Varian warna kartu statistik */
+.stat-icon.stat-success { background: var(--success-soft); color: var(--success); }
+.stat-icon.stat-info    { background: var(--info-soft);    color: var(--info); }
+.stat-icon.stat-danger  { background: var(--danger-soft);  color: var(--danger); }
+.stat-icon.stat-warning { background: var(--warning-soft); color: var(--warning); }

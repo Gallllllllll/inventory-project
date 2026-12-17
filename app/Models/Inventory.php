@@ -4,12 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Inventory extends Model
 {
     protected $fillable = [
         'code', 'name', 'category_id', 'location_id', 'description',
-        'quantity', 'available_quantity', 'condition', 'photo', 'is_active',
+        'quantity', 'available_quantity', 'damaged_quantity','condition', 'photo', 'is_active',
     ];
 
     protected $casts = [
@@ -44,5 +45,19 @@ class Inventory extends Model
         return $query->where('is_active', true)
             ->where('condition', 'baik')
             ->where('available_quantity', '>', 0);
+    }
+
+    public function logs(): HasMany
+    {
+        return $this->hasMany(InventoryLog::class);
+    }
+
+    public function getBorrowedQuantityAttribute(): int
+    {
+        // unit yang sedang dipinjam: transaksi disetujui, belum dikembalikan
+        return (int) LoanItem::where('inventory_id', $this->id)
+            ->whereHas('loan', fn ($q) => $q->where('status', 'approved'))
+            ->selectRaw('COALESCE(SUM(quantity - returned_quantity), 0) as total')
+            ->value('total');
     }
 }

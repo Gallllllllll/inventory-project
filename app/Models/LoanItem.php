@@ -23,4 +23,9 @@ class LoanItem extends Model
     {
         return $this->belongsTo(Inventory::class);
     }
+
+    public function getOutstandingAttribute(): int
+    {
+        return $this->quantity - $this->returned_quantity;
+    }
 }
