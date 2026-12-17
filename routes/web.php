@@ -9,6 +9,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\LoanController;
+use App\Http\Controllers\LoanApprovalController;
 
 Route::redirect('/', '/katalog');
 
@@ -46,3 +47,13 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('locations', LocationController::class)->except('show');
 });
+
+// Persetujuan peminjaman: Admin dan Aslab
+Route::middleware(['auth', 'role:admin|aslab'])
+    ->prefix('admin')->name('admin.')
+    ->group(function () {
+        Route::get('/peminjaman', [LoanApprovalController::class, 'index'])->name('loans.index');
+        Route::get('/peminjaman/{loan}', [LoanApprovalController::class, 'show'])->name('loans.show');
+        Route::patch('/peminjaman/{loan}/setujui', [LoanApprovalController::class, 'approve'])->name('loans.approve');
+        Route::patch('/peminjaman/{loan}/tolak', [LoanApprovalController::class, 'reject'])->name('loans.reject');
+    });

@@ -438,7 +438,21 @@ textarea.form-control { min-height: 96px; }
     background: var(--danger-soft); color: var(--danger); font-size: 1.5rem;
 }
 .modal-title-center { font-weight: 600; margin-bottom: .5rem; }
-
+.modal-icon-success {
+    width: 56px; height: 56px; margin: 0 auto 1rem;
+    display: grid; place-items: center; border-radius: 50%;
+    background: var(--success-soft); color: var(--success); font-size: 1.5rem;
+}
+.btn-success {
+    --bs-btn-bg: var(--success); --bs-btn-border-color: var(--success); --bs-btn-color: #fff;
+    --bs-btn-hover-bg: #15803d; --bs-btn-hover-border-color: #15803d; --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: #15803d; --bs-btn-active-border-color: #15803d;
+}
+.btn-outline-danger {
+    --bs-btn-color: var(--danger); --bs-btn-border-color: var(--danger);
+    --bs-btn-hover-bg: var(--danger); --bs-btn-hover-border-color: var(--danger); --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--danger); --bs-btn-active-border-color: var(--danger);
+}
 /* Transisi halus & hormati preferensi reduced motion */
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
@@ -556,3 +570,9 @@ textarea.form-control { min-height: 96px; }
     .receipt-code-group {display: flex; flex-direction: column; align-items: center; gap: .6rem;}
     .badge-status { border: 1px solid #000; background: #fff !important; }
 }
+
+/* Tabel sorting link */
+.sort-link { color: inherit; display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
+.sort-link i { font-size: .8rem; opacity: .45; }
+.sort-link:hover, .sort-link.active { color: var(--text); }
+.sort-link.active i { opacity: 1; color: var(--primary); }

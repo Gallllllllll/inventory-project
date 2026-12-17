@@ -3,6 +3,7 @@
         ['label' => 'Kategori',   'icon' => 'bi-tags',     'route' => 'categories.index',  'match' => 'categories.*'],
         ['label' => 'Lokasi',     'icon' => 'bi-geo-alt',  'route' => 'locations.index',   'match' => 'locations.*'],
         ['label' => 'Inventaris', 'icon' => 'bi-box-seam', 'route' => 'inventories.index', 'match' => 'inventories.*'],
+        ['label' => 'Peminjaman', 'icon' => 'bi-clipboard-check', 'route' => 'admin.loans.index', 'match' => 'admin.loans.*'],
     ];
 @endphp
 
@@ -31,6 +32,12 @@
            title="Inventaris">
             <i class="bi bi-box-seam"></i>
             <span class="sidebar-label">Inventaris</span>
+        </a>
+        <a href="{{ route('admin.loans.index') }}"
+           class="sidebar-link {{ request()->routeIs('admin.loans.*') ? 'active' : '' }}"
+           title="Peminjaman">
+            <i class="bi bi-clipboard-check"></i>
+            <span class="sidebar-label">Peminjaman</span>
         </a>
     @endhasanyrole
 </nav>
