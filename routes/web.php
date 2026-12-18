@@ -13,6 +13,7 @@ use App\Http\Controllers\LoanApprovalController;
 use App\Http\Controllers\LoanReturnController;
 use App\Http\Controllers\ClearanceAdminController;
 use App\Http\Controllers\ClearanceController;
+use App\Http\Controllers\ReportController;
 
 Route::redirect('/', '/katalog');
 
@@ -75,7 +76,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('locations', LocationController::class)->except('show');
 
-    // Route Manajemen Surat Bebas Lab: Admin
     Route::prefix('admin')
         ->name('admin.')
         ->group(function () {
@@ -90,6 +90,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
             Route::patch('/surat-bebas-lab/{clearanceRequest}/tolak', [ClearanceAdminController::class, 'reject'])
                 ->name('clearances.reject');
+            
+            Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
+            Route::get('/laporan/ekspor/csv', [ReportController::class, 'exportCsv'])->name('reports.csv');
+            Route::get('/laporan/ekspor/pdf', [ReportController::class, 'exportPdf'])->name('reports.pdf');
         });
 });
 
