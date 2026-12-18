@@ -710,3 +710,21 @@ textarea.form-control { min-height: 96px; }
 .btn-export-pdf {
     transition: all 0.2s ease-in-out;
 }
+
+.catalog-card.in-cart { border-color: var(--bs-primary); box-shadow: 0 0 0 1px var(--bs-primary); }
+
+.catalog-card.is-unavailable .catalog-thumb { filter: grayscale(1); opacity: .55; }
+.catalog-card.is-unavailable .catalog-title a,
+.catalog-card.is-unavailable .catalog-meta { opacity: .6; }
+
+.catalog-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0, 0, 0, .35);
+    pointer-events: none; /* tidak menghalangi klik */
+}
+.catalog-overlay span {
+    background: rgba(0, 0, 0, .75); color: #fff;
+    padding: .25rem .75rem; border-radius: 999px;
+    font-size: .8rem; font-weight: 600;
+}
