@@ -43,8 +43,8 @@
                         <span class="badge text-bg-danger rounded-pill ms-1">{{ $cartCount }}</span>
                     @endif
                 </a>
-                <a href="{{ route('clearances.create') }}"
-                   class="guest-link {{ request()->routeIs('clearances.*') ? 'active' : '' }}">
+                <a href="{{ route('clearances.index') }}"
+                class="guest-link {{ request()->routeIs('clearance.*') ? 'active' : '' }}">
                     <i class="bi bi-file-earmark-text"></i><span>Surat Bebas Lab</span>
                 </a>
                 <a href="{{ route('login') }}"

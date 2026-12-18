@@ -10,9 +10,54 @@ use Illuminate\Support\Str;
 
 class ClearanceController extends Controller
 {
+    // landing: pilih layanan
+    public function index()
+    {
+        return view('clearances.index');
+    }
+
+    // form pengajuan (sebelumnya di /surat-bebas-lab)
     public function create()
     {
         return view('clearances.create');
+    }
+
+    // form input kode permohonan
+    public function trackForm()
+    {
+        return view('clearances.track');
+    }
+
+    public function trackSubmit(Request $request)
+    {
+        $data = $request->validate([
+            'request_code' => ['required', 'string', 'max:20'],
+        ], ['request_code.required' => 'Kode permohonan wajib diisi.']);
+
+        $code = strtoupper(trim($data['request_code']));
+
+        $clearance = ClearanceRequest::where('request_code', $code)->first();
+
+        if (! $clearance) {
+            return back()->withInput()->with('error', 'Kode permohonan tidak ditemukan. Periksa kembali kode Anda.');
+        }
+
+        return redirect()->route('clearances.status', $clearance);
+    }
+
+    // form input kode verifikasi surat
+    public function verifyForm()
+    {
+        return view('clearances.verify-form');
+    }
+
+    public function verifySubmit(Request $request)
+    {
+        $data = $request->validate([
+            'verification_code' => ['required', 'string', 'max:30'],
+        ], ['verification_code.required' => 'Kode verifikasi wajib diisi.']);
+
+        return redirect()->route('clearances.verify', strtoupper(trim($data['verification_code'])));
     }
 
     public function store(Request $request, ClearanceService $service)

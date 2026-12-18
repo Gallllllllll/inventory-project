@@ -74,5 +74,6 @@
                 @endif
             </div>
         </div>
+        <a href="{{ route('clearances.index') }}" class="btn btn-outline-secondary mt-3"><i class="bi bi-arrow-left"></i> Kembali ke menu Surat Bebas Lab</a>
     </div>
 @endsection

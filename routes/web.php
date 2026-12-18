@@ -29,13 +29,25 @@ Route::get('/checkout', [LoanController::class, 'create'])->name('checkout.creat
 Route::post('/checkout', [LoanController::class, 'store'])->name('checkout.store');
 Route::get('/pengajuan/{loan:transaction_code}', [LoanController::class, 'receipt'])->name('loan.receipt');
 
-Route::get('/surat-bebas-lab', [ClearanceController::class, 'create'])->name('clearances.create');
+// ===== Surat Bebas Lab (guest) =====
+Route::get('/surat-bebas-lab', [ClearanceController::class, 'index'])->name('clearances.index');
+
+Route::get('/surat-bebas-lab/ajukan', [ClearanceController::class, 'create'])->name('clearances.create');
 Route::post('/surat-bebas-lab', [ClearanceController::class, 'store'])
     ->middleware('throttle:5,1')->name('clearances.store');
+
+Route::get('/surat-bebas-lab/lacak', [ClearanceController::class, 'trackForm'])->name('clearances.track');
+Route::post('/surat-bebas-lab/lacak', [ClearanceController::class, 'trackSubmit'])
+    ->middleware('throttle:10,1')->name('clearances.track.submit');
+
 Route::get('/surat-bebas-lab/{clearanceRequest:request_code}', [ClearanceController::class, 'status'])
     ->middleware('throttle:30,1')->name('clearances.status');
 Route::get('/surat-bebas-lab/{clearanceRequest:request_code}/unduh', [ClearanceController::class, 'download'])
     ->middleware('throttle:30,1')->name('clearances.download');
+
+Route::get('/verifikasi-surat', [ClearanceController::class, 'verifyForm'])->name('clearances.verify.form');
+Route::post('/verifikasi-surat', [ClearanceController::class, 'verifySubmit'])
+    ->middleware('throttle:10,1')->name('clearances.verify.submit');
 Route::get('/verifikasi-surat/{code}', [ClearanceController::class, 'verify'])
     ->middleware('throttle:30,1')->name('clearances.verify');
 
