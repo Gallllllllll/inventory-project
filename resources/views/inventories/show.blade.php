@@ -18,39 +18,50 @@
     </x-slot:actions>
 </x-page-header>
 
-{{-- Rincian stok --}}
-<div class="row g-3 mb-4">
+{{-- Rincian Stok Compact --}}
+<div class="row g-2 mb-3">
     <div class="col-6 col-lg-3">
-        <div class="card stat-card">
-            <div class="stat-icon"><i class="bi bi-box-seam"></i></div>
-            <div>
+        <div class="card stat-card stat-card-compact">
+            <div class="stat-icon">
+                <i class="bi bi-box-seam"></i>
+            </div>
+            <div class="min-w-0">
                 <div class="stat-label">Total aset</div>
                 <div class="stat-value">{{ $inventory->quantity }}</div>
             </div>
         </div>
     </div>
+
     <div class="col-6 col-lg-3">
-        <div class="card stat-card">
-            <div class="stat-icon stat-success"><i class="bi bi-check-circle"></i></div>
-            <div>
+        <div class="card stat-card stat-card-compact">
+            <div class="stat-icon stat-success">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <div class="min-w-0">
                 <div class="stat-label">Tersedia</div>
                 <div class="stat-value">{{ $inventory->available_quantity }}</div>
             </div>
         </div>
     </div>
+
     <div class="col-6 col-lg-3">
-        <div class="card stat-card">
-            <div class="stat-icon stat-info"><i class="bi bi-arrow-left-right"></i></div>
-            <div>
+        <div class="card stat-card stat-card-compact">
+            <div class="stat-icon stat-info">
+                <i class="bi bi-arrow-left-right"></i>
+            </div>
+            <div class="min-w-0">
                 <div class="stat-label">Sedang dipinjam</div>
                 <div class="stat-value">{{ $borrowed }}</div>
             </div>
         </div>
     </div>
+
     <div class="col-6 col-lg-3">
-        <div class="card stat-card">
-            <div class="stat-icon stat-danger"><i class="bi bi-tools"></i></div>
-            <div>
+        <div class="card stat-card stat-card-compact">
+            <div class="stat-icon stat-danger">
+                <i class="bi bi-tools"></i>
+            </div>
+            <div class="min-w-0">
                 <div class="stat-label">Rusak / diperbaiki</div>
                 <div class="stat-value">{{ $inventory->damaged_quantity }}</div>
             </div>

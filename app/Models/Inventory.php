@@ -60,4 +60,11 @@ class Inventory extends Model
             ->selectRaw('COALESCE(SUM(quantity - returned_quantity), 0) as total')
             ->value('total');
     }
+
+    public function getIsBorrowableAttribute(): bool
+    {
+        return $this->is_active
+            && $this->condition === 'baik'
+            && $this->available_quantity > 0;
+    }
 }

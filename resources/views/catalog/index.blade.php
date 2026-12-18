@@ -38,17 +38,38 @@
         </form>
     </div>
 </div>
-
 <div class="row g-3">
     @forelse ($inventories as $inventory)
+        @php
+            $inCart     = $cart[$inventory->id] ?? 0;
+            $borrowable = $inventory->is_borrowable;
+            $remaining  = max(0, $inventory->available_quantity - $inCart);
+            $canAdd     = $borrowable && $remaining > 0;
+        @endphp
+
         <div class="col-sm-6 col-lg-4 col-xl-3">
-            <div class="card catalog-card h-100">
-                @if ($inventory->photo)
-                    <img src="{{ asset('storage/' . $inventory->photo) }}"
-                         class="catalog-thumb" alt="{{ $inventory->name }}" loading="lazy">
-                @else
-                    <div class="catalog-thumb catalog-thumb-empty"><i class="bi bi-image"></i></div>
-                @endif
+            <div class="card catalog-card h-100 {{ $inCart ? 'in-cart' : '' }} {{ $borrowable ? '' : 'is-unavailable' }}">
+
+                <div class="position-relative">
+                    @if ($inventory->photo)
+                        <img src="{{ asset('storage/' . $inventory->photo) }}"
+                             class="catalog-thumb" alt="{{ $inventory->name }}" loading="lazy">
+                    @else
+                        <div class="catalog-thumb catalog-thumb-empty"><i class="bi bi-image"></i></div>
+                    @endif
+
+                    @if ($inCart)
+                        <span class="badge text-bg-primary position-absolute top-0 start-0 m-2">
+                            <i class="bi bi-cart-check"></i> Di keranjang: {{ $inCart }}
+                        </span>
+                    @endif
+
+                    @unless ($borrowable)
+                        <div class="catalog-overlay">
+                            <span>{{ $inventory->condition === 'baik' ? 'Stok habis' : 'Tidak tersedia' }}</span>
+                        </div>
+                    @endunless
+                </div>
 
                 <div class="card-body d-flex flex-column">
                     <span class="catalog-meta">{{ $inventory->category->name ?? '-' }}</span>
@@ -60,7 +81,7 @@
                     </span>
 
                     <div class="mb-3">
-                        <x-status-badge :type="$inventory->available_quantity > 0 ? 'success' : 'danger'">
+                        <x-status-badge :type="$borrowable ? 'success' : 'danger'">
                             Tersedia: {{ $inventory->available_quantity }} alat
                         </x-status-badge>
                     </div>
@@ -68,15 +89,25 @@
                     <form action="{{ route('cart.add', $inventory) }}" method="POST" class="mt-auto d-flex gap-2">
                         @csrf
                         <input type="number" name="quantity" value="1" min="1"
-                               max="{{ $inventory->available_quantity }}"
+                               max="{{ max(1, $remaining) }}"
                                class="form-control form-control-sm qty-input"
                                aria-label="Jumlah"
-                               @disabled($inventory->available_quantity < 1)>
-                        <button class="btn btn-sm btn-primary flex-grow-1"
-                                @disabled($inventory->available_quantity < 1)>
-                            <i class="bi bi-cart-plus"></i> Tambah
+                               @disabled(! $canAdd)>
+                        <button class="btn btn-sm btn-primary flex-grow-1" @disabled(! $canAdd)>
+                            @if (! $borrowable)
+                                <i class="bi bi-slash-circle"></i> Tidak tersedia
+                            @elseif ($remaining < 1)
+                                <i class="bi bi-cart-check"></i> Sudah maksimal
+                            @else
+                                <i class="bi bi-cart-plus"></i> {{ $inCart ? 'Tambah lagi' : 'Tambah' }}
+                            @endif
                         </button>
                     </form>
+
+                    <a href="{{ route('catalog.show', $inventory) }}"
+                       class="btn btn-sm btn-outline-secondary w-100 mt-2">
+                        <i class="bi bi-eye"></i> Lihat Detail
+                    </a>
                 </div>
             </div>
         </div>
