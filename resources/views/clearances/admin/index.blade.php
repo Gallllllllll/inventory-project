@@ -1,50 +1,115 @@
 @extends('layouts.app')
 
 @section('title', 'Surat Bebas Lab')
+@section('page_title', 'Surat Bebas Lab')
 
 @section('content')
-    <h4 class="fw-semibold mb-3">Permohonan Surat Bebas Lab</h4>
+@php $hasFilter = request()->filled('q') || request()->filled('status'); @endphp
 
-    <form method="GET" class="row g-2 mb-3">
-        <div class="col-md-5">
-            <input type="text" name="q" value="{{ request('q') }}" class="form-control"
-                   placeholder="Cari NIM, nama, kode permohonan, atau nomor surat...">
-        </div>
-        <div class="col-md-3">
-            <select name="status" class="form-select">
+<x-page-header
+    title="Permohonan Surat Bebas Lab"
+    subtitle="Kelola dan periksa permohonan Surat Keterangan Bebas Laboratorium."
+    :breadcrumbs="['Surat Bebas Lab' => null]" />
+
+<div class="card">
+    <div class="table-toolbar">
+        <form method="GET" action="{{ route('admin.clearances.index') }}"
+              class="d-flex flex-wrap align-items-center gap-2 flex-grow-1">
+            <div class="search-field">
+                <i class="bi bi-search"></i>
+                <input type="text" id="search" name="q" value="{{ request('q') }}"
+                       class="form-control"
+                       placeholder="Cari NIM, nama, kode, atau nomor surat...">
+            </div>
+
+            <select name="status" id="status" class="form-select w-auto" aria-label="Status permohonan">
                 <option value="">Semua status</option>
                 @foreach (\App\Models\ClearanceRequest::STATUSES as $v => $s)
                     <option value="{{ $v }}" @selected(request('status') === $v)>{{ $s['label'] }}</option>
                 @endforeach
             </select>
-        </div>
-        <div class="col-md-2 d-grid"><button class="btn btn-primary">Cari</button></div>
-    </form>
 
-    <div class="card shadow-sm">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead>
-                    <tr><th>Kode</th><th>Mahasiswa</th><th>Diajukan</th><th>No. surat</th><th>Status</th><th></th></tr>
-                </thead>
-                <tbody>
-                    @forelse ($clearances as $c)
-                        <tr>
-                            <td class="font-monospace">{{ $c->request_code }}</td>
-                            <td>{{ $c->student_name }}<small class="d-block text-secondary">{{ $c->nim }}</small></td>
-                            <td>{{ $c->created_at->format('d/m/Y H:i') }}</td>
-                            <td>{{ $c->letter_number ?: '-' }}</td>
-                            <td><span class="badge text-bg-{{ $c->status_color }}">{{ $c->status_label }}</span></td>
-                            <td class="text-end">
-                                <a href="{{ route('admin.clearances.show', $c) }}" class="btn btn-sm btn-outline-primary">Detail</a>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="6" class="text-center text-secondary py-4">Belum ada permohonan.</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+            <button type="submit" class="btn btn-outline-secondary">Cari</button>
+            @if ($hasFilter)
+                <a href="{{ route('admin.clearances.index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-lg"></i> Reset
+                </a>
+            @endif
+        </form>
+
+        <x-status-badge type="secondary">{{ $clearances->total() }} data</x-status-badge>
     </div>
-    <div class="mt-3">{{ $clearances->links() }}</div>
+
+    <div class="table-responsive">
+        <table class="table table-modern table-hover">
+            <thead>
+                <tr>
+                    <th>Kode Permohonan</th>
+                    <th>Mahasiswa</th>
+                    <th>Tanggal Pengajuan</th>
+                    <th>Nomor Surat</th>
+                    <th>Status</th>
+                    <th class="col-actions"><span class="visually-hidden">Aksi</span></th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse ($clearances as $c)
+                <tr>
+                    <td class="font-monospace text-nowrap fw-medium">{{ $c->request_code }}</td>
+                    <td>
+                        <div class="fw-medium">{{ $c->student_name }}</div>
+                        <small class="text-muted font-monospace">{{ $c->nim }}</small>
+                    </td>
+                    <td class="text-nowrap">
+                        {{ $c->created_at->format('d/m/Y') }}
+                        <small class="d-block text-muted">{{ $c->created_at->format('H:i') }}</small>
+                    </td>
+                    <td class="text-nowrap">
+                        @if ($c->letter_number)
+                            <span class="font-monospace small">{{ $c->letter_number }}</span>
+                        @else
+                            <span class="text-muted">-</span>
+                        @endif
+                    </td>
+                    <td>
+                        <x-status-badge :type="$c->status_color">{{ $c->status_label }}</x-status-badge>
+                    </td>
+                    <td class="col-actions">
+                        <a href="{{ route('admin.clearances.show', $c) }}" class="btn btn-sm btn-outline-secondary">
+                            Detail <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="6" class="p-0">
+                        @if ($hasFilter)
+                            <x-empty-state icon="bi-search"
+                                title="Tidak ada hasil"
+                                message="Tidak ditemukan permohonan yang sesuai dengan filter.">
+                                <a href="{{ route('admin.clearances.index') }}" class="btn btn-outline-secondary btn-sm">
+                                    Reset filter
+                                </a>
+                            </x-empty-state>
+                        @else
+                            <x-empty-state icon="bi-file-earmark-check"
+                                title="Belum ada permohonan"
+                                message="Permohonan surat bebas laboratorium akan muncul di sini." />
+                        @endif
+                    </td>
+                </tr>
+            @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    @if ($clearances->hasPages())
+        <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <small class="text-muted">
+                Menampilkan {{ $clearances->firstItem() }}&ndash;{{ $clearances->lastItem() }} dari {{ $clearances->total() }}
+            </small>
+            {{ $clearances->withQueryString()->links() }}
+        </div>
+    @endif
+</div>
 @endsection
