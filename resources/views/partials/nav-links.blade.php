@@ -5,6 +5,7 @@
         ['label' => 'Inventaris', 'icon' => 'bi-box-seam', 'route' => 'inventories.index', 'match' => 'inventories.*'],
         ['label' => 'Peminjaman', 'icon' => 'bi-clipboard-check', 'route' => 'admin.loans.index', 'match' => 'admin.loans.*'],
         ['label' => 'Pengembalian', 'icon' => 'bi-box-arrow-in-down', 'route' => 'admin.returns.index', 'match' => 'admin.returns.*'],
+        ['label' => 'Surat Bebas Lab', 'icon' => 'bi-file-earmark-text', 'route' => 'admin.clearances.index', 'match' => 'admin.clearances.*'],
     ];
 @endphp
 
@@ -24,6 +25,13 @@
            title="Lokasi">
             <i class="bi bi-geo-alt"></i>
             <span class="sidebar-label">Lokasi</span>
+        </a>
+
+        <a href="{{ route('admin.clearances.index') }}"
+           class="sidebar-link {{ request()->routeIs('admin.clearances.*') ? 'active' : '' }}"
+           title="Surat Bebas Lab">
+            <i class="bi bi-file-earmark-text"></i>
+            <span class="sidebar-label">Surat Bebas Lab</span>
         </a>
     @endrole
 

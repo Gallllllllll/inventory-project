@@ -45,4 +45,9 @@ class StoreLoanRequest extends FormRequest
             'purpose.required'             => 'Tujuan peminjaman wajib diisi.',
         ];
     }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['nim' => strtoupper(trim((string) $this->nim))]);
+    }
 }
