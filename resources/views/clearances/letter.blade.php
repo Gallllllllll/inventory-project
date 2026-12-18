@@ -16,7 +16,7 @@
         .status { text-align: center; font-weight: bold; margin: 14px 0; }
         ol { margin: 4px 0 12px 0; padding-left: 20px; }
         .ttd { margin-top: 24px; margin-left: 55%; }
-        .ttd .space { height: 70px; }
+        .ttd .space { height: 40px; }
         .verif { margin-top: 30px; font-size: 9pt; border-top: 1px solid #999; padding-top: 6px; }
     </style>
 </head>
@@ -24,7 +24,7 @@
     <div class="kop">
         <div class="univ">{{ config('lab.university') }}</div>
         <div class="fak">{{ config('lab.faculty') }}</div>
-        <div class="fak">{{ config('lab.lab_name') }}</div>
+        <div class="fak">{{ config('lab.lab_name') }} {{ ucwords(strtoupper(config('lab.campus'))) }}</div>
         <div class="addr">{{ config('lab.address') }}</div>
     </div>
 
@@ -33,8 +33,8 @@
         <div>Nomor: {{ $c->letter_number }}</div>
     </div>
 
-    <p>Yang bertanda tangan di bawah ini, pengelola {{ ucwords(strtolower(config('lab.lab_name'))) }}
-       {{ ucwords(strtolower(config('lab.university'))) }}, menerangkan bahwa:</p>
+    <p style="text-align: justify;">Yang bertanda tangan di bawah ini, pengelola {{ucwords(strtolower(config('lab.lab_name'))) }} {{ (config('lab.campus')) }},
+       {{ucwords(strtolower(config('lab.university'))) }}, menerangkan bahwa:</p>
 
     <table class="data">
         <tr><td width="130">Nama</td><td>:</td><td>{{ $c->student_name }}</td></tr>
@@ -43,21 +43,19 @@
         <tr><td>Fakultas</td><td>:</td><td>{{ ucwords(strtolower(config('lab.faculty'))) }}</td></tr>
     </table>
 
-    <p style="margin-top:12px">Berdasarkan hasil pemeriksaan data administrasi peminjaman alat
+    <p style="margin-top:12px, text-align: justify;">Berdasarkan hasil pemeriksaan data administrasi peminjaman alat
        {{ ucwords(strtolower(config('lab.lab_name'))) }}, mahasiswa tersebut dinyatakan telah menyelesaikan
-       seluruh kewajiban peminjaman alat laboratorium dan tidak memiliki tanggungan pengembalian alat.</p>
-
-    <p>Dengan demikian, mahasiswa yang bersangkutan dinyatakan:</p>
+       seluruh kewajiban peminjaman alat laboratorium dan tidak memiliki tanggungan pengembalian alat. Dengan demikian, mahasiswa yang bersangkutan dinyatakan:</p>
     <div class="status">BEBAS DARI KEWAJIBAN PEMINJAMAN ALAT LABORATORIUM KOMPUTER</div>
 
-    <p>Dengan keterangan bahwa mahasiswa yang bersangkutan:</p>
+    <p style="text-align: justify;">Dengan keterangan bahwa mahasiswa yang bersangkutan:</p>
     <ol>
         <li>Tidak memiliki tanggungan pengembalian alat laboratorium.</li>
         <li>Tidak memiliki transaksi peminjaman yang masih aktif.</li>
         <li>Tidak memiliki kewajiban administrasi terkait peminjaman alat laboratorium yang belum diselesaikan.</li>
     </ol>
 
-    <p>Demikian surat keterangan ini dibuat untuk dapat dipergunakan sebagaimana mestinya.</p>
+    <p style="text-align: justify;">Demikian surat keterangan ini dibuat untuk dapat dipergunakan sebagaimana mestinya.</p>
 
     <div class="ttd">
         {{ config('lab.city') }}, {{ $c->issued_at->locale('id')->translatedFormat('d F Y') }}<br>
