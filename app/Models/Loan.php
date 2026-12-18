@@ -63,4 +63,9 @@ class Loan extends Model
     {
         return $this->hasMany(LoanReturn::class);
     }
+
+    public function getIsOverdueAttribute(): bool
+    {
+        return $this->status === 'approved' && $this->planned_return_date->lt(today());
+    }
 }
