@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Pengajuan Peminjaman')
-@section('page_title', 'Pengajuan')
+@section('title', 'Peminjaman')
+@section('page_title', 'Peminjaman')
 
 @section('content')
 @php $hasFilter = request()->hasAny(['q', 'status', 'date_from', 'date_to']); @endphp
@@ -9,7 +9,7 @@
 <x-page-header
     title="Pengajuan Peminjaman"
     subtitle="Tinjau, setujui, atau tolak pengajuan peminjaman alat."
-    :breadcrumbs="['Pengajuan' => null]" />
+    :breadcrumbs="['Peminjaman' => null]" />
 
 <div class="card">
     <div class="table-toolbar">

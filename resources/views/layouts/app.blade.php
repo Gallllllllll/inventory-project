@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Inventory Labkom')</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
 
     {{-- Terapkan tema & status sidebar sebelum render pertama (mencegah flash) --}}
     <script>
